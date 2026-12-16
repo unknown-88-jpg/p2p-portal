@@ -5,7 +5,7 @@ import { CATATAN_MAX, ALASAN_MAX, TEMPLATE_ALASAN } from '@/domain/approval';
 import { rupiah, pilihKunci, type KunciIdem } from '@/domain/pengajuan-form';
 import { api, errMessage, isApiError, type ApiError } from './api';
 import { Dialog, Pesan, Skeleton, Toast, type IsiToast } from './kit';
-import { IkonKlip, IkonKunci, IkonMata, IkonMataCoret, IkonSelesai } from './icons';
+import { IkonKlip, IkonKunci, IkonMata, IkonMataCoret, IkonSelesai, IkonUnduh } from './icons';
 import { LampiranPopup } from './LampiranPopup';
 
 interface Item extends ItemInbox {
@@ -204,9 +204,13 @@ export function InboxPersetujuan({ idAwal }: { idAwal?: string | undefined }) {
                     <h2 className="ds-nama">{tampilCur.vendorNama || '—'}</h2>
                     <p className="ds-sub num">{tampilCur.id} · {tampilCur.tanggal}</p>
                   </div>
-                  {tampilCur.punyaLampiran
-                    ? <LampiranPopup id={tampilCur.id} label="Lihat lampiran invoice" kelas="btn btn-secondary btn-sm" ikon={<IkonKlip />} />
-                    : <span className="muted cap">Tidak ada lampiran</span>}
+                  <div className="ds-aksi">
+                    {tampilCur.punyaLampiran
+                      ? <LampiranPopup id={tampilCur.id} label="Lihat lampiran invoice" kelas="btn btn-secondary btn-sm" ikon={<IkonKlip />} />
+                      : <span className="muted cap">Tidak ada lampiran</span>}
+                    {/* Buka voucher di tab baru + dialog cetak otomatis (Save as PDF). Hak akses tetap dicek halaman voucher (I13). */}
+                    <a className="btn btn-secondary btn-sm" href={`/pengajuan/${encodeURIComponent(tampilCur.id)}/voucher?unduh=1`} target="_blank" rel="noopener noreferrer"><IkonUnduh />Download voucher</a>
+                  </div>
                 </div>
                 {tampilCur.terkunci && <Pesan jenis="warn">{tampilCur.terkunci}</Pesan>}
                 <div className="ds">

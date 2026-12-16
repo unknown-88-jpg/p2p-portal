@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Dialog } from './kit';
 
 type Mode = 'voucher' | 'invoice' | 'keduanya';
@@ -30,6 +30,15 @@ export function VoucherAksi({ id, punyaLampiran, children }: { id: string; punya
     window.addEventListener('afterprint', bersih);
     window.print();
   };
+  // ?unduh=1 (tombol "Download voucher" di Antrean Finance): langsung buka dialog cetak voucher sekali, lalu bersihkan parameter agar reload tidak mencetak ulang.
+  const sudahOtomatis = useRef(false);
+  useEffect(() => {
+    if (sudahOtomatis.current || new URLSearchParams(window.location.search).get('unduh') !== '1') return;
+    sudahOtomatis.current = true;
+    try { window.history.replaceState(null, '', window.location.pathname); } catch { /* abaikan */ }
+    const t = window.setTimeout(() => cetak('voucher'), 300);
+    return () => window.clearTimeout(t);
+  }, []);
   const [popup, setPopup] = useState(false);
   const bisaInv = jenis === 'gambar';
   return (

@@ -795,6 +795,7 @@ dialog .chips.tombol-baris .chip { text-align: left; border-radius: var(--r-md);
 .ds-kepala { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-bottom: 18px; }
 .ds-nama { font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.28px; overflow-wrap: anywhere; }
 .ds-sub { font-size: 13px; color: var(--muted); margin-top: 4px; letter-spacing: 0; }
+.ds-aksi { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; }
 .ds-kepala .btn { flex: none; gap: 8px; }
 .ds-kepala .btn .ikon { width: 18px; height: 18px; }
 .ds { padding: 18px 0; border-top: 1px solid var(--divider); }

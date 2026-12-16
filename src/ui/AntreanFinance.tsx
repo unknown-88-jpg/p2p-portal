@@ -4,7 +4,7 @@ import type { KunciTahap, RingkasTahap } from '@/domain/finance';
 import { rupiah } from '@/domain/pengajuan-form';
 import { api, errMessage } from './api';
 import { Pesan, Skeleton, StatusPill, Toast } from './kit';
-import { IkonKlip } from './icons';
+import { IkonKlip, IkonUnduh } from './icons';
 import { LampiranPopup } from './LampiranPopup';
 import { FormVerifikasiPajak } from './FormVerifikasiPajak';
 import { FormPersetujuanFinance, type Peran } from './FormPersetujuanFinance';
@@ -155,7 +155,11 @@ export function AntreanFinance({ tahapAwal }: { tahapAwal?: KunciTahap | undefin
                     <h2 className="ds-nama">{cur.vendorNama || '—'}</h2>
                     <p className="ds-sub num">{cur.id} · {cur.tanggal}</p>
                   </div>
-                  {cur.punyaLampiran ? <LampiranPopup id={cur.id} label="Lihat lampiran invoice" kelas="btn btn-secondary btn-sm" ikon={<IkonKlip />} /> : <span className="muted cap">Tidak ada lampiran</span>}
+                  <div className="ds-aksi">
+                    {cur.punyaLampiran ? <LampiranPopup id={cur.id} label="Lihat lampiran invoice" kelas="btn btn-secondary btn-sm" ikon={<IkonKlip />} /> : <span className="muted cap">Tidak ada lampiran</span>}
+                    {/* Buka voucher di tab baru + dialog cetak otomatis (pilih "Save as PDF"). Hak akses tetap dicek halaman voucher (I13). */}
+                    <a className="btn btn-secondary btn-sm" href={`/pengajuan/${encodeURIComponent(cur.id)}/voucher?unduh=1`} target="_blank" rel="noopener noreferrer"><IkonUnduh />Download voucher</a>
+                  </div>
                 </div>
                 {cur.ajuanSendiri && cur.tahap === 'pajak' && <Pesan jenis="warn">Ini ajuan Anda sendiri. Verifikasi pajaknya harus dilakukan rekan Finance lain.</Pesan>}
                 <div className="ds">
